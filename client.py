@@ -22,9 +22,15 @@ def new_session(proxy: str | None, timeout: float = 20) -> AsyncSession:
     return AsyncSession(impersonate="chrome", timeout=timeout, proxies=proxies)
 
 
-async def post_next(session: AsyncSession, payload: dict) -> tuple[str, int]:
-    """(response text, size in bytes). Raises YtError on a non-200 status."""
-    r = await session.post(NEXT_URL, json={"context": {"client": CLIENT}, **payload}, headers=POST_HEADERS)
+def wire_size(r) -> int:
+    """Bytes received for a response body as sent over the network (compressed); decoded length as a fallback."""
+    return int(getattr(r, "download_size", 0) or 0) or len(r.content)
+
+
+async def post_next(session: AsyncSession, payload: dict, mask: str | None = None) -> tuple[str, int]:
+    """(response text, wire size in bytes). Raises YtError on a non-200 status."""
+    headers = {**POST_HEADERS, "X-Goog-FieldMask": mask} if mask else POST_HEADERS
+    r = await session.post(NEXT_URL, json={"context": {"client": CLIENT}, **payload}, headers=headers)
     if r.status_code != 200:
         raise YtError(r.status_code)
-    return r.text, len(r.content)
+    return r.text, wire_size(r)
