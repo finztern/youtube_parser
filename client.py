@@ -10,6 +10,22 @@ NEXT_URL = f"https://www.youtube.com/youtubei/v1/next?key={WEB_KEY}&prettyPrint=
 POST_HEADERS = {**HEADERS, "Origin": "https://www.youtube.com", "X-Youtube-Client-Name": "1", "X-Youtube-Client-Version": WEB_VERSION}
 CLIENT = {"clientName": "WEB", "clientVersion": WEB_VERSION, "hl": "en", "gl": "US"}
 
+# X-Goog-FieldMask: only what parse.py reads (checked with tools/yt_mask_probe.py)
+_W = "contents.twoColumnWatchNextResults"
+_ENT = "frameworkUpdates.entityBatchUpdate.mutations.payload.commentEntityPayload"
+_CONT = "continuationItemRenderer.continuationEndpoint.continuationCommand.token"
+_ITEMS = f"continuationItems({_CONT},commentsHeaderRenderer.sortMenu.sortFilterSubMenuRenderer.subMenuItems(title,serviceEndpoint.continuationCommand.token))"
+
+WATCH_MASK = (
+    f"{_W}.results.results.contents.itemSectionRenderer(contents.{_CONT},sectionIdentifier),"
+    f"{_W}.secondaryResults.secondaryResults.results(compactVideoRenderer(videoId,publishedTimeText),lockupViewModel(contentId,metadata),"
+    f"itemSectionRenderer.contents(compactVideoRenderer(videoId,publishedTimeText),lockupViewModel(contentId,metadata)))"
+)
+PAGE_MASK = (
+    f"{_ENT}(properties,author(channelId,displayName,isVerified,isCreator),toolbar(likeCountNotliked,replyCount)),"
+        f"onResponseReceivedEndpoints(reloadContinuationItemsCommand.{_ITEMS},appendContinuationItemsAction.{_ITEMS})"
+)
+
 
 class YtError(Exception):
     def __init__(self, status: int) -> None:

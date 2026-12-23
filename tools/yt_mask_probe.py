@@ -11,27 +11,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from client import YtError, new_session, post_next  # noqa: E402
+from client import PAGE_MASK, WATCH_MASK, YtError, new_session, post_next  # noqa: E402
 from parse import NEWEST_RE, NEXT_RE, first_token, parse_comments, related_videos  # noqa: E402
-
-_W = "contents.twoColumnWatchNextResults"
-_ENT = "frameworkUpdates.entityBatchUpdate.mutations.payload.commentEntityPayload"
-_CONT = "continuationItemRenderer.continuationEndpoint.continuationCommand.token"
-_ITEMS = f"continuationItems({_CONT},commentsHeaderRenderer.sortMenu.sortFilterSubMenuRenderer.subMenuItems(title,serviceEndpoint.continuationCommand.token))"
 
 MASKS: dict[str, tuple[str | None, str | None]] = {  # name: (watch mask, comments mask)
     "full": (None, None),
-    "narrow": (
-        f"{_W}.results.results.contents.itemSectionRenderer(contents.{_CONT},sectionIdentifier),"
-        f"{_W}.secondaryResults.secondaryResults.results(compactVideoRenderer(videoId,publishedTimeText),lockupViewModel(contentId,metadata),"
-        f"itemSectionRenderer.contents(compactVideoRenderer(videoId,publishedTimeText),lockupViewModel(contentId,metadata)))",
-        f"{_ENT}(properties,author(channelId,displayName,isVerified,isCreator),toolbar(likeCountNotliked,replyCount)),"
-        f"onResponseReceivedEndpoints(reloadContinuationItemsCommand.{_ITEMS},appendContinuationItemsAction.{_ITEMS})",
-    ),
-    "coarse": (
-        f"{_W}.results,{_W}.secondaryResults",
-        f"{_ENT},onResponseReceivedEndpoints",
-    ),
+    "narrow": (WATCH_MASK, PAGE_MASK),
 }
 
 

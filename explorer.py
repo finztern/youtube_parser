@@ -9,7 +9,7 @@ import time
 from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timezone
 
-from client import HEADERS, YtError, new_session, post_next
+from client import HEADERS, PAGE_MASK, WATCH_MASK, YtError, new_session, post_next
 from hotlist import HotList, Video
 from mapper import build_item
 from parse import NEWEST_RE, low_priority, parse_page, parse_watch
@@ -36,6 +36,7 @@ class Explorer:
         self.hot_pages = int(self.yt.get("hot_max_pages", 2))  # hot videos: the 2nd page only if almost all is new
         self.hot_gain = float(self.yt.get("hot_page_gain", 0.8))
         self.max_age_s = int(float(self.yt.get("max_age_hours", 23)) * 3600)
+        self.field_mask = bool(self.yt.get("field_mask", True))  # False = full responses (much more traffic)
         self.parent_mode = self.yt.get("parent_toplevel_mode", "self")
         self.exact_keys = list(self.yt.get("exact_time_keys") or [])
         self.reseed_s = float(self.yt.get("reseed_minutes", 10)) * 60  # 0 = no periodic reseed
@@ -80,7 +81,8 @@ class Explorer:
         return len(comments), new, nxt
 
     async def _post(self, session, payload: dict, acc: list[int]) -> str:
-        text, size = await post_next(session, payload)
+        mask = (WATCH_MASK if "videoId" in payload else PAGE_MASK) if self.field_mask else None
+        text, size = await post_next(session, payload, mask)
         self.stats.inc("bytes", size)
         self.stats.inc("req")
         acc[0] += size
