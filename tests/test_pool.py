@@ -54,3 +54,21 @@ def test_url_check_failover(monkeypatch):
 def test_age_bucket():
     mk = lambda c: {"created_at": c, "collected_at": "2026-01-01T12:00:00Z"}  # noqa: E731
     assert [dedup.age_bucket(mk(c)) for c in ("2026-01-01T11:58:00Z", "2026-01-01T11:00:00Z", "2026-01-01T07:00:00Z", "2025-12-31T20:00:00Z")] == ["5m", "2h", "6h", "23h"]
+
+
+def test_failed_check_forgets_items():
+    cfg = {"youtube": {}, "env": {"url_check_endpoint": "http://x", "url_check_proxy": ""}}
+    p = dedup.Pipeline(cfg, Stats(), None, mkpool())
+
+    async def fail(_):
+        return None
+
+    async def go():
+        p._check = fail
+        assert p.offer({"external_id": "c1", "url": "u"})
+        task = asyncio.create_task(p._worker())
+        await asyncio.sleep(0.8)
+        task.cancel()
+        assert p.offer({"external_id": "c1", "url": "u"})  # accepted again
+
+    asyncio.run(go())

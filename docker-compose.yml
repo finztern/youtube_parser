@@ -9,6 +9,10 @@ services:
       - ./config.yaml:/app/config.yaml:ro   # hot reload: edit in place, no rebuild/restart
     ports:
       - "${DASH_PORT:-8090}:${DASH_PORT:-8090}"   # dashboard
+    ulimits:
+      nofile:   # 400 workers + url-check + a SOCKS port per node: the default 1024 is not enough
+        soft: 65536
+        hard: 65536
     restart: unless-stopped
     logging:
       driver: json-file

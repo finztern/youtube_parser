@@ -108,6 +108,8 @@ class Pipeline:
             if known is None:  # closed mode: unverified is not sent
                 self.stats.inc("url_unverified", len(batch))
                 self.stats.inc("url_check_fail")
+                for item in batch:  # forget them, so that a later poll can collect and check them again
+                    self.seen.d.pop(item["external_id"], None)
                 continue
             per: dict[str, list[int]] = {}
             for item in batch:
