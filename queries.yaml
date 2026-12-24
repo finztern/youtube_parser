@@ -1,0 +1,382 @@
+# search queries per language; the order sets the priority (en has its own share)
+en:
+  gl: US
+  queries:
+  - news
+  - music video
+  - gameplay
+  - football highlights
+  - vlog
+  - reaction
+  - trailer
+  - podcast
+  - minecraft
+  - roblox
+  - challenge
+  - review
+  - tech
+  - movie
+  - cricket
+  - nba
+  - politics
+  - comedy
+ru:
+  gl: RU
+  queries:
+  - новости
+  - клип
+  - прохождение игры
+  - футбол обзор
+  - влог
+  - реакция
+  - подкаст
+  - обзор
+es:
+  gl: MX
+  queries:
+  - noticias
+  - video oficial
+  - gameplay español
+  - resumen futbol
+  - vlog
+  - reaccion
+  - podcast
+ko:
+  gl: KR
+  queries:
+  - 뉴스
+  - 뮤직비디오
+  - 게임
+  - 축구 하이라이트
+  - 브이로그
+  - 리액션
+  - 예능
+id:
+  gl: ID
+  queries:
+  - berita
+  - lagu terbaru
+  - gameplay indonesia
+  - sepak bola
+  - vlog
+  - reaksi
+  - podcast
+pt:
+  gl: BR
+  queries:
+  - notícias
+  - clipe oficial
+  - gameplay pt br
+  - melhores momentos futebol
+  - vlog
+  - react
+  - podcast
+ja:
+  gl: JP
+  queries:
+  - ニュース
+  - ミュージックビデオ
+  - ゲーム実況
+  - サッカー ハイライト
+  - vlog
+  - 切り抜き
+ar:
+  gl: EG
+  queries:
+  - أخبار
+  - كليب
+  - قيم بلاي
+  - ملخص مباراة
+  - فلوق
+  - بودكاست
+th:
+  gl: TH
+  queries:
+  - ข่าว
+  - เพลงใหม่
+  - เกม
+  - ฟุตบอล ไฮไลท์
+  - บล็อก
+bn:
+  gl: BD
+  queries:
+  - খবর
+  - নতুন গান
+  - নাটক
+  - ক্রিকেট
+  - ভ্লগ
+fr:
+  gl: FR
+  queries:
+  - actualités
+  - clip officiel
+  - gameplay fr
+  - résumé match
+  - vlog
+  - réaction
+fa:
+  gl: US
+  queries:
+  - اخبار
+  - آهنگ جدید
+  - گیم پلی
+  - فوتبال
+  - ولاگ
+tr:
+  gl: TR
+  queries:
+  - haberler
+  - yeni klip
+  - oynanış
+  - maç özeti
+  - vlog
+  - tepki
+de:
+  gl: DE
+  queries:
+  - nachrichten
+  - musikvideo
+  - gameplay deutsch
+  - bundesliga
+  - vlog
+  - reaktion
+hi:
+  gl: IN
+  queries:
+  - समाचार
+  - नया गाना
+  - गेमप्ले
+  - क्रिकेट
+  - व्लॉग
+  - कॉमेडी
+it:
+  gl: IT
+  queries:
+  - notizie
+  - video ufficiale
+  - gameplay ita
+  - highlights calcio
+  - vlog
+vi:
+  gl: VN
+  queries:
+  - tin tức
+  - nhạc mới
+  - trò chơi
+  - bóng đá
+  - vlog
+tl:
+  gl: PH
+  queries:
+  - balita
+  - bagong kanta
+  - gameplay tagalog
+  - vlog
+  - pinoy
+pl:
+  gl: PL
+  queries:
+  - wiadomości
+  - teledysk
+  - gameplay po polsku
+  - skrót meczu
+  - vlog
+uk:
+  gl: UA
+  queries:
+  - новини
+  - кліп
+  - проходження гри
+  - футбол огляд
+  - влог
+ur:
+  gl: PK
+  queries:
+  - خبریں
+  - نیا گانا
+  - ڈرامہ
+  - کرکٹ
+  - ولاگ
+zh:
+  gl: TW
+  queries:
+  - 新聞
+  - 官方MV
+  - 遊戲實況
+  - 足球精華
+  - vlog
+nl:
+  gl: NL
+  queries:
+  - nieuws
+  - videoclip
+  - gameplay nederlands
+  - samenvatting voetbal
+  - vlog
+ro:
+  gl: RO
+  queries:
+  - știri
+  - videoclip oficial
+  - gameplay romana
+  - fotbal
+  - vlog
+he:
+  gl: IL
+  queries:
+  - חדשות
+  - קליפ רשמי
+  - גיימפליי
+  - כדורגל
+  - ולוג
+cs:
+  gl: CZ
+  queries:
+  - zprávy
+  - klip
+  - gameplay cz
+  - fotbal
+  - vlog
+hu:
+  gl: HU
+  queries:
+  - hírek
+  - klip
+  - gameplay magyar
+  - foci
+  - vlog
+el:
+  gl: GR
+  queries:
+  - ειδήσεις
+  - νέο τραγούδι
+  - gameplay greek
+  - ποδόσφαιρο
+  - vlog
+sv:
+  gl: SE
+  queries:
+  - nyheter
+  - musikvideo
+  - svensk gameplay
+  - fotboll
+  - vlogg
+fi:
+  gl: FI
+  queries:
+  - uutiset
+  - musiikkivideo
+  - suomi gameplay
+  - jalkapallo
+  - vlogi
+da:
+  gl: DK
+  queries:
+  - nyheder
+  - musikvideo
+  - dansk gameplay
+  - fodbold
+  - vlog
+bg:
+  gl: BG
+  queries:
+  - новини
+  - клип
+  - геймплей на български
+  - футбол
+  - влог
+ta:
+  gl: IN
+  queries:
+  - செய்திகள்
+  - புதிய பாடல்
+  - கிரிக்கெட்
+  - வ்லாக்
+te:
+  gl: IN
+  queries:
+  - వార్తలు
+  - కొత్త పాట
+  - క్రికెట్
+  - వ్లాగ్
+mr:
+  gl: IN
+  queries:
+  - बातम्या
+  - नवीन गाणे
+  - क्रिकेट
+  - व्लॉग
+ml:
+  gl: IN
+  queries:
+  - വാർത്ത
+  - പുതിയ ഗാനം
+  - ക്രിക്കറ്റ്
+  - വ്ലോഗ്
+kn:
+  gl: IN
+  queries:
+  - ಸುದ್ದಿ
+  - ಹೊಸ ಹಾಡು
+  - ಕ್ರಿಕೆಟ್
+  - ವ್ಲಾಗ್
+gu:
+  gl: IN
+  queries:
+  - સમાચાર
+  - નવું ગીત
+  - ક્રિકેટ
+  - વ્લોગ
+pa:
+  gl: IN
+  queries:
+  - ਖ਼ਬਰਾਂ
+  - ਨਵਾਂ ਗੀਤ
+  - ਕ੍ਰਿਕਟ
+  - ਵਲੌਗ
+ne:
+  gl: NP
+  queries:
+  - समाचार नेपाल
+  - नयाँ गीत
+  - नेपाली भ्लग
+sw:
+  gl: KE
+  queries:
+  - habari leo
+  - wimbo mpya
+  - mpira
+so:
+  gl: US
+  queries:
+  - wararka
+  - hees cusub
+  - ciyaaraha
+sr:
+  gl: RS
+  queries:
+  - vesti
+  - novi spot
+  - fudbal
+  - vlog
+hr:
+  gl: HR
+  queries:
+  - vijesti
+  - novi spot
+  - nogomet
+  - vlog
+'no':
+  gl: 'NO'
+  queries:
+  - nyheter norge
+  - musikkvideo
+  - norsk gaming
+  - fotball
+ca:
+  gl: ES
+  queries:
+  - notícies
+  - videoclip en català
+  - gameplay en català
+  - futbol català

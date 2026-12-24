@@ -10,7 +10,8 @@ from collections import deque
 log = logging.getLogger("dashboard")
 
 KEYS = ("polls", "received", "fresh", "repeat", "known", "new", "sent", "req", "blocked", "http_err", "err", "bytes",
-        "send_failed", "send_queue_drop", "queue_drop", "url_unverified", "url_check_fail", "node_quarantine")
+        "send_failed", "send_queue_drop", "queue_drop", "url_unverified", "url_check_fail", "node_quarantine",
+        "search_req", "search_added", "search_err")
 FILTERED = ("repeat", "known", "parse_fail", "no_comments", "token_stale", "rel_fresh")
 
 

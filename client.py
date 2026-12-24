@@ -43,6 +43,17 @@ def wire_size(r) -> int:
     return int(getattr(r, "download_size", 0) or 0) or len(r.content)
 
 
+SEARCH_URL = f"https://www.youtube.com/youtubei/v1/search?key={WEB_KEY}&prettyPrint=false"
+
+
+async def post_search(session: AsyncSession, payload: dict, gl: str = "US") -> tuple[str, int]:
+    """(response text, wire size). hl stays "en" so that age labels are parseable; gl localizes the results."""
+    r = await session.post(SEARCH_URL, json={"context": {"client": {**CLIENT, "gl": gl}}, **payload}, headers=POST_HEADERS)
+    if r.status_code != 200:
+        raise YtError(r.status_code)
+    return r.text, wire_size(r)
+
+
 async def post_next(session: AsyncSession, payload: dict, mask: str | None = None) -> tuple[str, int]:
     """(response text, wire size in bytes). Raises YtError on a non-200 status."""
     headers = {**POST_HEADERS, "X-Goog-FieldMask": mask} if mask else POST_HEADERS

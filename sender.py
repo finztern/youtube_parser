@@ -38,16 +38,22 @@ class Sender:
             self.stats.inc("send_queue_drop")
 
     async def _post(self, client: httpx.AsyncClient, batch: list[dict]) -> None:
-        for attempt in range(3):
+        attempt = 0
+        while attempt < 3:
             try:
                 r = await client.post(self.endpoint, json={"items": batch})
                 if r.status_code < 300:
                     self.stats.inc("sent", len(batch))
                     return
                 log.warning("store endpoint http %s", r.status_code)
+            except (httpx.ConnectError, httpx.ConnectTimeout) as exc:  # collector is down: hold the batch, polling pauses by itself
+                log.warning("store endpoint unreachable, will retry: %s", str(exc)[:80])
+                await asyncio.sleep(5)
+                continue
             except Exception as exc:  # noqa: BLE001
                 log.warning("store endpoint error: %s", str(exc)[:80])
             await asyncio.sleep(1 + attempt * 2)
+            attempt += 1
         self.stats.inc("send_failed", len(batch))
 
     async def _worker(self, client: httpx.AsyncClient) -> None:

@@ -43,6 +43,7 @@ class HotList:
         self.ids: list[str] = []
         self.explore_fresh: deque[str] = deque()  # new uploads (RSS): explored first
         self.explore: deque[str] = deque()  # related videos; bounded, the oldest are dropped
+        self.explore_search: deque[str] = deque(maxlen=2000)  # today's videos from search: explored before all others
         self.hot: set[Video] = set()
         self.yield_mb: dict[str, float | None] = {"hot": None, "explore": None}  # EMA of fresh comments per MB
         self.reload()
@@ -60,13 +61,14 @@ class HotList:
         self.explore = deque(self.explore, maxlen=max(100, int(yt.get("explore_max", 3000))))
         self.pacer.set_base(float(yt.get("hot_interval", 30)))
 
-    def add(self, vid: str, fresh: bool = False) -> None:
+    def add(self, vid: str, fresh: bool = False, search: bool = False) -> bool:
         """fresh=True: a new upload from a seed channel (bypasses the cap, explored first)."""
-        if vid in self.videos or len(self.videos) >= self.max_videos * (1.2 if fresh else 1):
-            return
+        if vid in self.videos or len(self.videos) >= self.max_videos * (1.2 if fresh or search else 1):
+            return False
         self.videos[vid] = Video(vid)
         self.ids.append(vid)
-        (self.explore_fresh if fresh else self.explore).append(vid)
+        (self.explore_search if search else self.explore_fresh if fresh else self.explore).append(vid)
+        return True
 
     def record(self, kind: str, fresh: int, nbytes: int) -> None:
         """Cost-effectiveness of a poll: fresh comments per MB, EMA per kind (hot / explore+repoll)."""
@@ -93,8 +95,8 @@ class HotList:
             if best:
                 best.last_poll = now
                 return best, "hot"
-        while self.explore_fresh or self.explore:
-            v = self.videos.get((self.explore_fresh or self.explore).popleft())
+        while self.explore_search or self.explore_fresh or self.explore:
+            v = self.videos.get((self.explore_search or self.explore_fresh or self.explore).popleft())
             if v is not None and not v.polls and not v.dead:
                 v.last_poll = now
                 return v, "explore"
@@ -140,7 +142,7 @@ class HotList:
         """Keep memory bounded: over the cap drop dead videos, then the coldest polled ones."""
         if len(self.videos) <= self.max_videos * 0.5:
             return
-        queued = set(self.explore_fresh) | set(self.explore)
+        queued = set(self.explore_search) | set(self.explore_fresh) | set(self.explore)
         drop = [v for v in self.videos.values() if v.dead or (not v.polls and v.vid not in queued)]  # dead, or evicted from the bounded queues and never polled
         if len(self.videos) - len(drop) > self.max_videos * 0.8:
             cold = sorted((v for v in self.videos.values() if v.polls and v not in self.hot and not v.dead), key=lambda x: x.last_poll)

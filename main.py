@@ -8,6 +8,7 @@ import signal
 import config
 from dashboard import Sampler, serve as serve_dashboard
 from dedup import Pipeline
+from discovery import Discovery
 from explorer import Explorer
 from hotlist import HotList, Pacer
 from nodes import NodePool
@@ -30,7 +31,9 @@ async def amain() -> None:
     pipeline = Pipeline(cfg, stats, sender, pool, hot)
     explorer = Explorer(cfg, pool, hot, pipeline, stats)
 
-    coros = [config.watch(cfg, [sender.reload, pipeline.reload, explorer.reload, hot.reload]), pool.run(), sender.run(), pipeline.run(), stats.run(pool, hot, pipeline), explorer.housekeeping()]
+    discovery = Discovery(cfg, pool, hot, pipeline, stats)
+
+    coros = [config.watch(cfg, [sender.reload, pipeline.reload, explorer.reload, hot.reload, discovery.reload]), discovery.run(), pool.run(), sender.run(), pipeline.run(), stats.run(pool, hot, pipeline), explorer.housekeeping()]
     if cfg["env"]["dash_port"]:
         sampler = Sampler(stats, pool, hot, pipeline, sender)
         coros += [sampler.run(), serve_dashboard(sampler, cfg["env"]["dash_host"], cfg["env"]["dash_port"])]

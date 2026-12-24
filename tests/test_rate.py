@@ -46,3 +46,24 @@ def test_watch_reload(tmp_path):
 
     asyncio.run(go())
     assert cfg["youtube"]["target_rate"] == 9 and hits == [1]
+
+
+def test_unreachable_collector_keeps_batch(monkeypatch):
+    import httpx
+    import sender
+    calls = []
+
+    class Client:
+        async def post(self, url, json=None):
+            calls.append(1)
+            if len(calls) < 6:
+                raise httpx.ConnectError("down")
+            return httpx.Response(200)
+
+    async def nosleep(_):
+        pass
+
+    s = mk({})
+    monkeypatch.setattr(sender.asyncio, "sleep", nosleep)
+    asyncio.run(s._post(Client(), [{}]))
+    assert len(calls) == 6 and s.stats.c["sent"] == 1 and not s.stats.c["send_failed"]
